@@ -1,0 +1,634 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Travel Buddy - Destinations</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 20px;
+        }
+
+         body {
+            margin: 0;
+             background: linear-gradient(180deg, #b1ebf5, #66d6c7);
+            font-family: Arial, sans-serif;
+        }
+
+        /* HEADER */
+        header {
+            background: linear-gradient(180deg, #03c6e9, #66d6c7);
+            padding: 10px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            font-size: 20px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo img {
+            width: 70px;
+            height: 70px;
+            object-fit: contain;
+            mix-blend-mode: multiply;
+            filter: contrast(250%);
+        }
+
+        .logo h1 {
+            font-family: "Comic Sans MS", sans-serif;
+            color: #063b5a;
+            font-size: 30px;
+            font-style: italic;
+        }
+
+        .logo h1 span {
+            color: #dcf094;
+        }
+
+        /* NAVIGATION */
+        nav a {
+            text-decoration: none;
+            color: #0d47a1;
+            margin-left: 25px;
+            font-weight: bold;
+            font-size: 16px;
+            transition: 0.3s;
+        }
+
+        nav a:hover,
+        nav a.active {
+            color: white;
+        }
+
+
+        /* INTRODUCTION */
+        .intro {
+            text-align: center;
+            padding: 40px 15px 15px;
+        }
+
+        .intro h2 {
+            color: #0d47a1;
+            font-size: 32px;
+            margin-bottom: 8px;
+        }
+
+        .intro p {
+            color: #555;
+        }
+
+        /* DESTINATION SECTION */
+        .destination-section {
+            padding: 35px 6%;
+            scroll-margin-top: 20px;
+        }
+
+        .destination-heading {
+            color: #0d47a1;
+            text-align: center;
+            font-size: 28px;
+            margin-bottom: 20px;
+        }
+
+        /* CAROUSEL CONTAINER */
+        .destination-carousel {
+            position: relative;
+            width: 100%;
+            max-width: 950px;
+            margin: 0 auto;
+            overflow: hidden;
+            border-radius: 20px;
+            box-shadow: 0 8px 22px rgba(0, 0, 0, 0.18);
+            background: #111;
+        }
+
+        .carousel-track {
+            position: relative;
+            width: 100%;
+        }
+
+        /* INDIVIDUAL SLIDES */
+        .carousel-slide {
+            display: none;
+            position: relative;
+            width: 100%;
+        }
+
+        .carousel-slide.active {
+            display: block;
+            animation: fadeEffect 0.5s ease;
+        }
+
+        .carousel-slide img {
+            display: block;
+            width: 100%;
+            height: 440px;
+            object-fit: cover;
+            border-radius: 20px;
+        }
+
+        /* IMAGE OVERLAY */
+        .carousel-slide::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            border-radius: 20px;
+            background: linear-gradient(
+                to top,
+                rgba(0, 0, 0, 0.88) 0%,
+                rgba(0, 0, 0, 0.35) 45%,
+                transparent 75%
+            );
+            pointer-events: none;
+        }
+
+        /* CAPTION */
+        .slide-caption {
+            position: absolute;
+            z-index: 1;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 35px 55px 28px;
+            color: white;
+            text-align: center;
+        }
+
+        .slide-caption h3 {
+            font-size: 30px;
+            margin-bottom: 8px;
+        }
+
+        .slide-caption p {
+            font-size: 15px;
+            line-height: 1.6;
+            margin-bottom: 18px;
+        }
+
+        /* EXPLORE BUTTON */
+        .explore-btn {
+            display: inline-block;
+            background: #0288d1;
+            color: white;
+            text-decoration: none;
+            padding: 11px 24px;
+            border-radius: 30px;
+            font-weight: bold;
+            transition: background 0.3s, transform 0.3s;
+        }
+
+        .explore-btn:hover {
+            background: #01579b;
+            transform: translateY(-2px);
+        }
+
+        /* CAROUSEL ARROWS */
+        .carousel-arrow {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 3;
+            width: 46px;
+            height: 52px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border: none;
+            border-radius: 12px;
+            color: white;
+            background: rgba(0, 0, 0, 0.55);
+            font-size: 24px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .carousel-arrow:hover,
+        .carousel-arrow:focus-visible {
+            background: #0288d1;
+        }
+
+        .carousel-arrow.prev {
+            left: 15px;
+        }
+
+        .carousel-arrow.next {
+            right: 15px;
+        }
+
+        /* DOT INDICATORS */
+        .carousel-dots {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            padding: 17px;
+        }
+
+        .carousel-dot {
+            width: 12px;
+            height: 12px;
+            padding: 0;
+            border: none;
+            border-radius: 50%;
+            background: #b0bec5;
+            cursor: pointer;
+            transition: background 0.3s, transform 0.3s;
+        }
+
+        .carousel-dot:hover {
+            background: #64b5f6;
+        }
+
+        .carousel-dot.active {
+            background: #0288d1;
+            transform: scale(1.25);
+        }
+
+        /* FOOTER */
+        footer {
+            background: #0d47a1;
+            color: white;
+            text-align: center;
+            padding: 22px 15px;
+            margin-top: 20px;
+        }
+
+        /* ANIMATION */
+        @keyframes fadeEffect {
+            from {
+                opacity: 0.45;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        /* TABLET */
+        @media (max-width: 768px) {
+            nav {
+                gap: 16px;
+            }
+
+            .destination-section {
+                padding: 30px 4%;
+            }
+
+            .carousel-slide img {
+                height: 390px;
+            }
+
+            .slide-caption {
+                padding: 28px 45px 22px;
+            }
+
+            .slide-caption h3 {
+                font-size: 26px;
+            }
+
+            .slide-caption p {
+                font-size: 14px;
+            }
+        }
+
+        /* MOBILE */
+        @media (max-width: 480px) {
+            header h1 {
+                font-size: 25px;
+            }
+
+            nav {
+                gap: 12px 18px;
+                padding: 14px 10px;
+            }
+
+            nav a {
+                font-size: 12px;
+            }
+
+            .intro h2 {
+                font-size: 26px;
+            }
+
+            .destination-heading {
+                font-size: 24px;
+            }
+
+            .destination-carousel {
+                border-radius: 15px;
+            }
+
+            .carousel-slide img {
+                height: 350px;
+                border-radius: 15px;
+            }
+
+            .carousel-slide::after {
+                border-radius: 15px;
+            }
+
+            .slide-caption {
+                padding: 25px 38px 22px;
+            }
+
+            .slide-caption h3 {
+                font-size: 21px;
+            }
+
+            .slide-caption p {
+                font-size: 12px;
+                line-height: 1.5;
+            }
+
+            .explore-btn {
+                font-size: 12px;
+                padding: 10px 17px;
+            }
+
+            .carousel-arrow {
+                width: 34px;
+                height: 42px;
+                font-size: 18px;
+                border-radius: 9px;
+            }
+
+            .carousel-arrow.prev {
+                left: 8px;
+            }
+
+            .carousel-arrow.next {
+                right: 8px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">
+            <img src="logo.jpg" alt="Travel Buddy Logo">
+            <h1>TRAVEL <span>BUDDY</span></h1>
+        </div>
+
+        <nav>
+            <a href="index.html">HOME</a>
+            <a href="#cebu">CEBU</a>
+            <a href="#bohol">BOHOL</a>
+            <a href="#palawan">PALAWAN</a>
+             <a href="destination.html" class="active">DESTINATION</a>
+        </nav>
+    </header>
+
+    <!-- INTRO -->
+    <section class="intro">
+        <h2>Explore Our Destinations</h2>
+        <p>Discover beautiful places in the Philippines with Travel Buddy.</p>
+    </section>
+
+    <!-- CEBU CAROUSEL -->
+    <section class="destination-section" id="cebu">
+        <h2 class="destination-heading">🌴 Discover Cebu</h2>
+
+        <div class="destination-carousel" data-carousel>
+            <div class="carousel-track">
+
+                <div class="carousel-slide active">
+                    <img src="cebu.jpg" alt="Cebu City and its surroundings">
+                    <div class="slide-caption">
+                        <h3>Cebu City</h3>
+                        <p>Explore Cebu's rich culture, historic landmarks, and city attractions.</p>
+
+                        </a>
+                    </div>
+                </div>
+
+                <div class="carousel-slide">
+                    <img src="kawasan.jpg" alt="Kawasan Falls in Cebu">
+                    <div class="slide-caption">
+                        <h3>Kawasan Falls</h3>
+                        <p>Enjoy refreshing blue waters and beautiful natural scenery.</p>
+        
+                    </div>
+                </div>
+
+                <div class="carousel-slide">
+                    <img src="moalboal.jpg" alt="Basdaku white beach in moalboal, Cebu">
+                    <div class="slide-caption">
+                        <h3>Moalboal</h3>
+                        <p>Discover the beauty of Moalboal’s White Beach, your seaside escape to paradise!</p>               
+                    </div>
+                </div>
+
+            </div>
+
+            <button type="button" class="carousel-arrow prev"
+                    data-prev aria-label="Previous Cebu slide">&#10094;</button>
+
+            <button type="button" class="carousel-arrow next"
+                    data-next aria-label="Next Cebu slide">&#10095;</button>
+        </div>
+
+        <div class="carousel-dots" aria-label="Cebu slide selection"></div>
+    </section>
+
+    <!-- BOHOL CAROUSEL -->
+    <section class="destination-section" id="bohol">
+        <h2 class="destination-heading">🏝 Discover Bohol</h2>
+
+        <div class="destination-carousel" data-carousel>
+            <div class="carousel-track">
+
+                <div class="carousel-slide active">
+                    <img src="bohol.jpg" alt="Chocolate Hills in Bohol">
+                    <div class="slide-caption">
+                        <h3>Chocolate Hills</h3>
+                        <p>Admire Bohol's famous hills and unique natural landscape.</p>
+                    </div>
+                </div>
+
+                <div class="carousel-slide">
+                    <img src="alona.jpg" alt="Alona Beach in Panglao, Bohol">
+                    <div class="slide-caption">
+                        <h3>Alona Beach</h3>
+                        <p>Relax beside clear water and enjoy a tropical beach escape.</p>
+                    </div>
+                </div>
+
+                <div class="carousel-slide">
+                    <img src="loboc.jpg" alt="Loboc River in Bohol">
+                    <div class="slide-caption">
+                        <h3>Loboc River</h3>
+                        <p>Experience peaceful river views and lush tropical surroundings.</p>
+                    </div>
+                </div>
+
+            </div>
+
+            <button type="button" class="carousel-arrow prev"
+                    data-prev aria-label="Previous Bohol slide">&#10094;</button>
+
+            <button type="button" class="carousel-arrow next"
+                    data-next aria-label="Next Bohol slide">&#10095;</button>
+        </div>
+
+        <div class="carousel-dots" aria-label="Bohol slide selection"></div>
+    </section>
+
+    <!-- PALAWAN CAROUSEL -->
+    <section class="destination-section" id="palawan">
+        <h2 class="destination-heading">🌊 Discover Palawan</h2>
+
+        <div class="destination-carousel" data-carousel>
+            <div class="carousel-track">
+
+                <div class="carousel-slide active">
+                    <img src="palawan.jpg" alt="Island scenery in Palawan">
+                    <div class="slide-caption">
+                        <h3>El Nido</h3>
+                        <p>Explore turquoise lagoons, limestone cliffs, and tropical islands.</p>
+                    </div>
+                </div>
+
+                <div class="carousel-slide">
+                    <img src="coron.jpg" alt="Clear waters and islands in Coron">
+                    <div class="slide-caption">
+                        <h3>Coron</h3>
+                        <p>Discover beautiful lakes, coral reefs, and island scenery.</p>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="carousel-slide">
+                    <img src="puerto.jpg" alt="Puerto Princesa Underground River">
+                    <div class="slide-caption">
+                        <h3>Puerto Princesa</h3>
+                        <p>Experience a famous underground river and lush landscapes.</p>
+                    </div>
+                </div>
+
+            </div>
+
+            <button type="button" class="carousel-arrow prev"
+                    data-prev aria-label="Previous Palawan slide">&#10094;</button>
+
+            <button type="button" class="carousel-arrow next"
+                    data-next aria-label="Next Palawan slide">&#10095;</button>
+        </div>
+
+        <div class="carousel-dots" aria-label="Palawan slide selection"></div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>&copy; 2026 Travel Buddy | Explore the Philippines</p>
+    </footer>
+
+    <!-- JAVASCRIPT: INDEPENDENT CAROUSELS -->
+    <script>
+        document.querySelectorAll("[data-carousel]").forEach((carousel) => {
+            const slides = Array.from(
+                carousel.querySelectorAll(".carousel-slide")
+            );
+
+            const dotsContainer =
+                carousel.parentElement.querySelector(".carousel-dots");
+
+            let currentIndex = 0;
+            let timer = null;
+
+            // Create the dots for this carousel only
+            slides.forEach((slide, index) => {
+                const dot = document.createElement("button");
+
+                dot.type = "button";
+                dot.className = "carousel-dot";
+                dot.setAttribute(
+                    "aria-label",
+                    "Show slide " + (index + 1)
+                );
+
+                dot.addEventListener("click", () => {
+                    showSlide(index);
+                    restartTimer();
+                });
+
+                dotsContainer.appendChild(dot);
+            });
+
+            const dots = Array.from(
+                dotsContainer.querySelectorAll(".carousel-dot")
+            );
+
+            function showSlide(index) {
+                currentIndex = (index + slides.length) % slides.length;
+
+                slides.forEach((slide, i) => {
+                    slide.classList.toggle("active", i === currentIndex);
+                });
+
+                dots.forEach((dot, i) => {
+                    dot.classList.toggle("active", i === currentIndex);
+                });
+            }
+
+            function restartTimer() {
+                clearInterval(timer);
+
+                timer = setInterval(() => {
+                    showSlide(currentIndex + 1);
+                }, 4000);
+            }
+
+            carousel.querySelector("[data-prev]").addEventListener("click", () => {
+                showSlide(currentIndex - 1);
+                restartTimer();
+            });
+
+            carousel.querySelector("[data-next]").addEventListener("click", () => {
+                showSlide(currentIndex + 1);
+                restartTimer();
+            });
+
+            // Pause only this carousel while the mouse is over it
+            carousel.addEventListener("mouseenter", () => {
+                clearInterval(timer);
+            });
+
+            carousel.addEventListener("mouseleave", () => {
+                restartTimer();
+            });
+
+            // Pause autoplay when the carousel receives keyboard focus
+            carousel.addEventListener("focusin", () => {
+                clearInterval(timer);
+            });
+
+            carousel.addEventListener("focusout", (event) => {
+                if (!carousel.contains(event.relatedTarget)) {
+                    restartTimer();
+                }
+            });
+
+            showSlide(0);
+            restartTimer();
+        });
+    </script>
+
+</body>
+</html>

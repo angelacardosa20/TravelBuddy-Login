@@ -1,0 +1,1010 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Travel Buddy</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: linear-gradient(180deg, #4cd5e7, #66d6c7);
+            font-family: Arial, sans-serif;
+        }
+
+        /* HEADER */
+        header {
+            background: linear-gradient(180deg, #03c6e9, #66d6c7);
+            color: #121313;
+            text-align: center;
+            padding: 10px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .logo img {
+            width: 70px;
+            height: 70px;
+            object-fit: contain;
+            mix-blend-mode: multiply;
+            filter: contrast(250%);
+        }
+
+        .logo h1 {
+            font-family: "Comic Sans MS", sans-serif;
+            color: #063b5a;
+            margin: 0;
+            font-size: 30px;
+            font-style: italic;
+        }
+
+        .logo h1 span {
+            color: #dcf094;
+        }
+
+        header p {
+            margin-bottom: 0;
+        }
+
+        /* NAVIGATION */
+        nav {
+            background: linear-gradient(180deg, #8cc1e4, #32b0e2);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            padding: 15px 20px;
+            min-height: 60px;
+        }
+
+        .nav-links {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 25px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            color: #ffcc00;
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .nav-search {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            margin: 0;
+        }
+
+        .nav-search input {
+            width: 145px;
+            padding: 9px 10px;
+            border: 1px solid #d5e5ee;
+            border-radius: 5px;
+            outline: none;
+        }
+
+        .nav-search button {
+            padding: 9px 12px;
+            background-color: #0d47a1;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .nav-search button:hover {
+            background-color: #063b5a;
+        }
+
+        .login-btn {
+            display: inline-block;
+            background-color: #2196f3;
+            color: white;
+            padding: 9px 15px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-size: 13px;
+        }
+
+        .login-btn:hover {
+            background-color: #0d6efd;
+        }
+
+        /* MAIN */
+        main {
+            padding: 20px;
+            overflow: hidden;
+        }
+
+        .hero {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 10px;
+            display: block;
+            margin-bottom: 20px;
+        }
+
+        section {
+            background: linear-gradient(180deg, #c8ecde, #87e7da);
+            padding: 30px;
+            width: 63%;
+            float: left;
+            border-radius: 10px;
+        }
+
+        article {
+            background: linear-gradient(180deg, #b6ddce, #819e9a);
+            padding: 15px;
+            margin-top: 15px;
+            border-radius: 10px;
+        }
+
+        aside {
+            background: linear-gradient(180deg, #c8ecde, #87e7da);
+            padding: 20px;
+            width: 35%;
+            min-height: 520px;
+            float: right;
+            border-radius: 10px;
+            font-size: 15px;
+        }
+
+        aside h2 {
+            font-size: 22px;
+        }
+
+        aside ul {
+            padding-left: 22px;
+            line-height: 1.8;
+        }
+
+        /* DESTINATION CARDS */
+        .destination-gallery {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .destination-card {
+            flex: 1 1 150px;
+            min-width: 0;
+            background-color: #eaf7ff;
+            border-radius: 10px;
+            overflow: hidden;
+            text-align: center;
+            box-shadow: 0 2px 6px #cccccc;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .destination-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .destination-card img {
+            width: 100%;
+            height: 160px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .destination-card h3 {
+            color: #0d47a1;
+            margin: 10px 5px;
+        }
+
+        .destination-card p {
+            padding: 0 10px 10px;
+            font-size: 14px;
+        }
+
+        /* TRAVEL PACKAGES TABLE */
+        .table-container {
+            clear: both;
+            overflow-x: auto;
+            padding-top: 25px;
+            margin-bottom: 20px;
+        }
+
+        .table-container h2 {
+            text-align: center;
+            color: #0d47a1;
+            margin-bottom: 20px;
+        }
+
+        .packages-table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: white;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .packages-table th {
+            background: linear-gradient(90deg, #2196f3, #00bcd4);
+            color: white;
+            padding: 15px 10px;
+            border: 1px solid #d5e5ee;
+            text-align: center;
+        }
+
+        .packages-table td {
+            border: 1px solid #d5e5ee;
+            padding: 15px 10px;
+            text-align: center;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        .packages-table tbody tr:nth-child(even) {
+            background-color: #eaf7ff;
+        }
+
+        .packages-table tbody tr:hover {
+            background-color: #d4f5f2;
+        }
+
+        .book-btn {
+            display: inline-block;
+            background-color: #2196f3;
+            color: white;
+            padding: 9px 14px;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+            white-space: nowrap;
+            transition: 0.3s;
+        }
+
+        .book-btn:hover {
+            background-color: #0d47a1;
+            transform: translateY(-2px);
+        }
+
+        /* GOOGLE MAP */
+        .map-container {
+            clear: both;
+            width: 100%;
+            margin-top: 20px;
+            padding: 20px;
+            background: linear-gradient(180deg, #c8ecde, #87e7da);
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .map-container h2 {
+            color: #0d0d0e;
+        }
+
+        .map-container iframe {
+            display: block;
+            width: 100%;
+            max-width: 1000px;
+            height: 300px;
+            margin: 15px auto 0;
+            border: 0;
+            border-radius: 10px;
+        }
+
+        /* DESTINATION POP-UP */
+        .popup-overlay {
+            display: none;
+            position: fixed;
+            z-index: 9999;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.7);
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            overflow-y: auto;
+        }
+
+        .popup-content {
+            background: white;
+            width: 100%;
+            max-width: 430px;
+            border-radius: 15px;
+            overflow: hidden;
+            text-align: center;
+            position: relative;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+            animation: popupShow 0.3s ease;
+            margin: auto;
+        }
+
+        .popup-content img {
+            width: 100%;
+            height: 240px;
+            object-fit: cover;
+            display: block;
+            background: #a6c4d4;
+        }
+
+        .popup-info {
+            padding: 20px;
+        }
+
+        .popup-info h2 {
+            color: #0d47a1;
+            margin: 5px 0 12px;
+        }
+
+        .popup-info p {
+            margin: 10px 0;
+            line-height: 1.5;
+        }
+
+        .popup-price {
+            color: #0d47a1;
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        .popup-close {
+            position: absolute;
+            right: 12px;
+            top: 12px;
+            background: #0d47a1;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 36px;
+            height: 36px;
+            padding: 0;
+            font-size: 24px;
+            line-height: 1;
+            cursor: pointer;
+            z-index: 2;
+        }
+
+        .popup-close:hover {
+            background: #2196f3;
+        }
+
+        .popup-book {
+            display: inline-block;
+            background: #2196f3;
+            color: white;
+            padding: 12px 25px;
+            text-decoration: none;
+            border-radius: 6px;
+            margin-top: 12px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .popup-book:hover {
+            background: #0d47a1;
+            transform: translateY(-2px);
+        }
+
+        @keyframes popupShow {
+            from {
+                transform: scale(0.85);
+                opacity: 0;
+            }
+
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        /* FOOTER */
+        footer {
+            clear: both;
+            background-color: #0d47a1;
+            color: white;
+            text-align: center;
+            padding: 15px;
+            margin-top: 20px;
+        }
+
+        footer p {
+            margin: 5px 0;
+        }
+
+        /* TABLET */
+        @media (max-width: 1100px) {
+            nav {
+                flex-direction: column;
+            }
+
+            .nav-links {
+                gap: 18px;
+            }
+
+            .nav-actions {
+                width: 100%;
+            }
+        }
+
+        /* MOBILE */
+        @media (max-width: 700px) {
+            .logo h1 {
+                font-size: 24px;
+            }
+
+            .logo img {
+                width: 55px;
+                height: 55px;
+            }
+
+            main {
+                padding: 12px;
+            }
+
+            .hero {
+                height: 200px;
+            }
+
+            section,
+            aside {
+                width: 100%;
+                float: none;
+                margin-bottom: 15px;
+            }
+
+            section {
+                padding: 20px;
+            }
+
+            aside {
+                min-height: auto;
+            }
+
+            .destination-card img {
+                height: 130px;
+            }
+
+            .table-container {
+                overflow-x: auto;
+            }
+
+            .packages-table {
+                min-width: 750px;
+            }
+
+            .packages-table th,
+            .packages-table td {
+                padding: 10px;
+                font-size: 12px;
+            }
+
+            .nav-links {
+                gap: 12px;
+            }
+
+            .nav-actions {
+                gap: 8px;
+            }
+
+            .nav-search {
+                width: 100%;
+            }
+
+            .nav-search input {
+                width: 100%;
+                min-width: 0;
+            }
+
+            .map-container iframe {
+                height: 280px;
+            }
+
+            .popup-content img {
+                height: 190px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <div class="logo">
+            <img src="logo.jpg" alt="Travel Buddy Logo">
+            <h1>TRAVEL <span>BUDDY</span></h1>
+        </div>
+
+        <p>Your Travel Partner, Anywhere!</p>
+    </header>
+
+    <!-- NAVIGATION -->
+    <nav aria-label="Main navigation">
+
+        <div class="nav-links">
+            <a href="index.html">HOME</a>
+            <a href="destination.html">DESTINATIONS</a>
+            <a href="ABOUT.html">ABOUT US</a>
+            <a href="package.html">PACKAGES</a>
+            <a href="booking.html">BOOK NOW</a>
+            <a href="Contact.html">CONTACT US</a>
+        </div>
+
+        <div class="nav-actions">
+
+            <form id="search" class="nav-search">
+                <input
+                    type="text"
+                    id="destinationInput"
+                    name="destination"
+                    placeholder="Search destination..."
+                    list="destinationOptions"
+                    autocomplete="off"
+                    aria-label="Search for a destination"
+                    required
+                >
+
+                <datalist id="destinationOptions">
+                    <option value="Cebu">
+                    <option value="Bohol">
+                    <option value="Palawan">
+                </datalist>
+
+                <button type="submit">Search</button>
+            </form>
+
+            <a href="login.html" class="login-btn">LOGIN</a>
+            <a href="adminlogin.html" class="login-btn">ADMIN</a>
+
+        </div>
+    </nav>
+
+    <main>
+
+        <!-- HERO IMAGE -->
+        <img
+            class="hero"
+            src="travel.jpg"
+            alt="Beautiful tropical beach in the Philippines"
+        >
+
+        <!-- ABOUT AND FEATURED DESTINATIONS -->
+        <section id="about">
+
+            <h2>Explore the Philippines</h2>
+
+            <p>
+                Discover amazing places and adventures with Travel Buddy.
+                Explore beautiful beaches, mountains, and wonderful destinations.
+            </p>
+
+            <article>
+
+                <h2>Featured Destinations</h2>
+
+                <div class="destination-gallery">
+
+                    <div class="destination-card"
+                         onclick="showDestination(destinations.cebu)">
+
+                        <img src="cebu.jpg"
+                             alt="Beautiful beach representing Cebu"
+                             loading="lazy">
+
+                        <h3>Cebu</h3>
+
+                        <p>
+                            Enjoy beautiful beaches and exciting adventures.
+                        </p>
+                    </div>
+
+                    <div class="destination-card"
+                         onclick="showDestination(destinations.bohol)">
+
+                        <img src="bohol.jpg"
+                             alt="Beautiful scenery representing Bohol"
+                             loading="lazy">
+
+                        <h3>Bohol</h3>
+
+                        <p>
+                            Discover green landscapes and natural wonders.
+                        </p>
+                    </div>
+
+                    <div class="destination-card"
+                         onclick="showDestination(destinations.palawan)">
+
+                        <img src="palawan.jpg"
+                             alt="Tropical sea representing Palawan"
+                             loading="lazy">
+
+                        <h3>Palawan</h3>
+
+                        <p>
+                            Explore clear waters and amazing island views.
+                        </p>
+                    </div>
+
+                </div>
+            </article>
+        </section>
+
+        <!-- TRAVEL ESSENTIALS -->
+        <aside>
+
+            <h2>🎒 Travel Essentials ✈️</h2>
+
+            <ul>
+                <li>🪪 Valid ID</li>
+                <li>💵 Cash and ATM Card</li>
+                <li>📱 Mobile Phone</li>
+                <li>🔌 Charger and Power Bank</li>
+                <li>👕 Extra Clothes</li>
+                <li>🧴 Toiletries and Personal Hygiene Kit</li>
+                <li>💊 First Aid Kit and Personal Medicine</li>
+                <li>🧴 Sunscreen and Insect Repellent</li>
+                <li>💧 Water Bottle</li>
+                <li>☂️ Umbrella or Raincoat</li>
+                <li>🎒 Travel Bag</li>
+                <li>📄 Booking Confirmation and Travel Documents</li>
+                <li>🧻 Tissue and Wet Wipes</li>
+                <li>😷 Face Mask and Hand Sanitizer</li>
+                <li>📸 Camera for Travel Memories</li>
+            </ul>
+
+        </aside>
+
+        <!-- TRAVEL PACKAGES TABLE -->
+        <div class="table-container">
+
+            <h2>🌴 Travel Packages and Prices ✈️</h2>
+
+            <table class="packages-table">
+
+                <thead>
+                    <tr>
+                        <th>Package</th>
+                        <th>Destination</th>
+                        <th>Duration</th>
+                        <th>Inclusions</th>
+                        <th>Price Per Person</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    <tr>
+                        <td>🏝️ Cebu Adventure</td>
+                        <td>Cebu</td>
+                        <td>3 Days</td>
+                        <td>
+                            🏨 Accommodation<br>
+                            🍽️ Meals<br>
+                            🚌 Local Tour
+                        </td>
+                        <td>₱2,499</td>
+                        <td>
+                            <a class="book-btn"
+                               href="booking.html?destination=Cebu&amp;package=Cebu%20Adventure&amp;price=2499">
+                                Book Now
+                            </a>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td>🍫 Bohol Getaway</td>
+                        <td>Bohol</td>
+                        <td>3 Days</td>
+                        <td>
+                            🏨 Accommodation<br>
+                            🍽️ Meals<br>
+                            🚐 Countryside Tour
+                        </td>
+                        <td>₱3,499</td>
+                        <td>
+                            <a class="book-btn"
+                               href="booking.html?destination=Bohol&amp;package=Bohol%20Getaway&amp;price=3499">
+                                Book Now
+                            </a>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td>🌊 Palawan Escape</td>
+                        <td>Palawan</td>
+                        <td>3 Days</td>
+                        <td>
+                            🏨 Accommodation<br>
+                            🍽️ Meals<br>
+                            🚤 Island Hopping
+                        </td>
+                        <td>₱5,999</td>
+                        <td>
+                            <a class="book-btn"
+                               href="booking.html?destination=Palawan&amp;package=Palawan%20Escape&amp;price=5999">
+                                Book Now
+                            </a>
+                        </td>
+                    </tr>
+
+                </tbody>
+            </table>
+
+        </div>
+
+        <!-- GOOGLE MAP -->
+        <div class="map-container">
+
+            <h2>📍 Find Us in Talisay City, Cebu</h2>
+
+            <iframe
+                title="Map of Talisay City, Cebu"
+                src="https://maps.google.com/maps?q=Talisay%20Cebu%20Philippines&output=embed"
+                allowfullscreen
+                loading="lazy"
+                referrerpolicy="strict-origin-when-cross-origin">
+            </iframe>
+
+        </div>
+
+        <!-- DESTINATION POP-UP -->
+        <div
+            class="popup-overlay"
+            id="destinationPopup"
+            onclick="closePopupOutside(event)"
+        >
+
+            <div
+                class="popup-content"
+                role="dialog"
+                aria-modal="true"
+                aria-labelledby="popupTitle"
+            >
+
+                <button
+                    class="popup-close"
+                    type="button"
+                    onclick="closePopup()"
+                    aria-label="Close pop-up"
+                >&times;</button>
+
+                <img
+                    id="popupImage"
+                    src="cebu.jpg"
+                    alt="Travel destination"
+                >
+
+                <div class="popup-info">
+
+                    <h2 id="popupTitle">Destination</h2>
+
+                    <p id="popupDescription"></p>
+
+                    <p>
+                        <strong>Duration:</strong>
+                        <span id="popupDuration">3 Days</span>
+                    </p>
+
+                    <p>Price per person:</p>
+
+                    <p class="popup-price" id="popupPrice"></p>
+
+                    <a
+                        href="booking.html"
+                        id="popupBookNow"
+                        class="popup-book"
+                    >
+                        🧳 Book Now
+                    </a>
+
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+
+        <p>© 2026 Travel Buddy | All Rights Reserved</p>
+
+        <p>Your Travel Partner, Anywhere! 💙</p>
+
+    </footer>
+
+    <!-- JAVASCRIPT -->
+    <script>
+
+        // DESTINATION INFORMATION
+        const destinations = {
+
+            cebu: {
+                name: "Cebu",
+                image: "cebu.jpg",
+                description: "Enjoy beautiful beaches, historical landmarks, delicious food, and exciting adventures in Cebu.",
+                duration: "3 Days",
+                price: 2499,
+                packageName: "Cebu Adventure"
+            },
+
+            bohol: {
+                name: "Bohol",
+                image: "bohol.jpg",
+                description: "Discover the Chocolate Hills, beautiful beaches, the Loboc River, and Bohol's natural wonders.",
+                duration: "3 Days",
+                price: 3499,
+                packageName: "Bohol Getaway"
+            },
+
+            palawan: {
+                name: "Palawan",
+                image: "palawan.jpg",
+                description: "Explore crystal-clear waters, limestone cliffs, stunning lagoons, and breathtaking island views in Palawan.",
+                duration: "3 Days",
+                price: 5999,
+                packageName: "Palawan Escape"
+            }
+
+        };
+
+        // GET HTML ELEMENTS
+        const searchForm = document.getElementById("search");
+        const destinationInput = document.getElementById("destinationInput");
+        const popup = document.getElementById("destinationPopup");
+        const popupBookNow = document.getElementById("popupBookNow");
+
+        // FIND DESTINATION
+        function findDestination(searchValue) {
+
+            const query = searchValue.trim().toLowerCase();
+
+            if (!query) {
+                return null;
+            }
+
+            if (query.includes("bohol")) {
+                return destinations.bohol;
+            }
+
+            if (query.includes("palawan")) {
+                return destinations.palawan;
+            }
+
+            if (
+                query.includes("cebu") ||
+                query.includes("kawasan") ||
+                query.includes("basdaku")
+            ) {
+                return destinations.cebu;
+            }
+
+            return null;
+        }
+
+        // DISPLAY DESTINATION POP-UP
+        function showDestination(destination) {
+
+            if (!destination) {
+                return;
+            }
+
+            document.getElementById("popupImage").src = destination.image;
+
+            document.getElementById("popupImage").alt =
+                destination.name + " travel destination";
+
+            document.getElementById("popupTitle").textContent =
+                destination.name;
+
+            document.getElementById("popupDescription").textContent =
+                destination.description;
+
+            document.getElementById("popupDuration").textContent =
+                destination.duration;
+
+            document.getElementById("popupPrice").textContent =
+                "₱" + destination.price.toLocaleString("en-PH");
+
+            // PASS BOOKING INFORMATION TO BOOKING PAGE
+            const bookingParams = new URLSearchParams({
+                destination: destination.name,
+                package: destination.packageName,
+                price: String(destination.price)
+            });
+
+            popupBookNow.href =
+                "booking.html?" + bookingParams.toString();
+
+            // SHOW POP-UP
+            popup.style.display = "flex";
+
+            document.body.style.overflow = "hidden";
+        }
+
+        // SEARCH SUBMISSION
+        searchForm.addEventListener("submit", function(event) {
+
+            event.preventDefault();
+
+            const destination = findDestination(destinationInput.value);
+
+            if (destination) {
+
+                showDestination(destination);
+
+            } else {
+
+                alert(
+                    "Destination not found! Please search for Cebu, Bohol, or Palawan."
+                );
+
+                destinationInput.focus();
+                destinationInput.select();
+
+            }
+
+        });
+
+        // CLOSE POP-UP
+        function closePopup() {
+
+            popup.style.display = "none";
+
+            document.body.style.overflow = "";
+
+        }
+
+        // CLOSE WHEN CLICKING OUTSIDE THE POP-UP
+        function closePopupOutside(event) {
+
+            if (event.target === popup) {
+                closePopup();
+            }
+
+        }
+
+        // CLOSE USING ESCAPE KEY
+        document.addEventListener("keydown", function(event) {
+
+            if (
+                event.key === "Escape" &&
+                popup.style.display === "flex"
+            ) {
+
+                closePopup();
+
+                destinationInput.focus();
+
+            }
+
+        });
+
+    </script>
+
+</body>
+</html>

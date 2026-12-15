@@ -1,0 +1,252 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Travel Buddy Login</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-image: url("bd.jpg");
+            background-repeat: no-repeat;
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            min-height: 100vh;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            position: relative;
+            padding: 20px;
+        }
+
+
+
+        /* LOGIN CONTAINER */
+        .login-box {
+           background: linear-gradient(180deg, #c8dbdd, #a7f3e9);
+            width: 100%;
+            max-width: 400px;
+            padding: 35px;
+            border-radius: 22px;
+            text-align: center;
+            font-family: "Comic Sans MS", sans-serif;
+
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.25);
+            border: 1px solid rgba(255, 255, 255, 0.7);
+        }
+            .logo-title {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                gap: 10px;
+                }
+
+            .logo-title img {
+                width: 70px;
+                height: 70px;
+                object-fit: contain;
+                mix-blend-mode: multiply;
+                filter: contrast(250%);
+            }
+            .logo-title h2 {
+                color: #063b5a;
+                font-size: 27px;
+                margin: 0;
+                font-family: "Comic Sans MS", sans-serif;
+                font-style: italic;
+
+            }
+
+            .logo-title h2 span {
+                color: rgb(245, 190, 30);
+            font-style: italic;
+            font-family: "Comic Sans MS", sans-serif;
+            }
+
+            /* WELCOME TEXT */
+            .login-box h3 {
+                margin-top: 10px;
+                margin-bottom: 25px;
+                color: #334155;
+            }
+
+        /* INPUT FIELDS */
+        .input-group {
+            text-align: left;
+            margin-bottom: 18px;
+        }
+
+        .input-group label {
+            display: block;
+            color: #334155;
+            font-size: 13px;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #cbd5e1;
+            border-radius: 10px;
+            font-size: 14px;
+            outline: none;
+            background-color: #f8fafc;
+            transition: 0.3s;
+        }
+
+        .input-group input:focus {
+            border-color: #2196f3;
+            background-color: white;
+            box-shadow: 0 0 0 3px rgba(33, 150, 243, 0.12);
+        }
+
+        /* FORGOT PASSWORD */
+        .forgot {
+            display: block;
+            text-align: right;
+            margin: -5px 0 22px;
+            font-size: 13px;
+        }
+
+        .forgot a {
+            color: #1976d2;
+            text-decoration: none;
+        }
+
+        .forgot a:hover {
+            text-decoration: underline;
+        }
+
+        /* LOGIN BUTTON */
+        .login-btn {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #2196f3, #15489b);
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+            box-shadow: 0 5px 12px rgba(21, 72, 155, 0.2);
+        }
+
+        .login-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 18px rgba(21, 72, 155, 0.3);
+        }
+
+        /* SIGN UP */
+        .signup-text {
+            margin-top: 25px;
+            color: #080808;
+            font-size: 14px;
+        }
+
+        .signup-text a {
+            color: #1976d2;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .signup-text a:hover {
+            text-decoration: underline;
+        }
+
+        /* FOOTER */
+        .footer-text {
+            color:  #080808;
+            font-size: 11px;
+            margin-top: 25px;
+        }
+
+        /* MOBILE RESPONSIVE */
+        @media (max-width: 480px) {
+            .login-box {
+                padding: 28px 22px;
+            }
+
+            .login-box img {
+                width: 100px;
+                height: 100px;
+            }
+
+            .login-box h2 {
+                font-size: 23px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="login-box">
+
+         <div class="logo-title">
+        <img src="logo.jpg" alt="Travel Buddy Logo">
+        <h2>TRAVEL<span>BUDDY</span></h2>
+    </div>
+        <h3>Welcome Back!</h3>
+
+        <form action="index.html" method="get">
+
+            <div class="input-group">
+                <label for="username">Username</label>
+                <input
+                    type="text"
+                    id="username"
+                    name="username"
+                    placeholder="Enter your username"
+                    autocomplete="username"
+                    required
+                >
+            </div>
+
+            <div class="input-group">
+                <label for="password">Password</label>
+                <input
+                    type="password"
+                    id="password"
+                    name="password"
+                    placeholder="Enter your password"
+                    autocomplete="current-password"
+                    required
+                >
+            </div>
+
+            <div class="forgot">
+                <a href="forgotpassword.html">Forgot Password?</a>
+            </div>
+
+            <button type="submit" class="login-btn">
+                LOGIN
+            </button>
+
+        </form>
+
+        <p class="signup-text">
+            Don't have an account?
+            <a href="signup.html">Sign Up</a>
+        </p>
+
+        <p class="footer-text">
+            © 2026 Travel Buddy | Explore • Discover • Enjoy
+        </p>
+
+    </div>
+        
+
+</body>
+</html>

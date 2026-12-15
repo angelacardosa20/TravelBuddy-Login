@@ -1,0 +1,202 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Travel Buddy Admin Login</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+             margin: 0;
+            font-family: Arial, sans-serif;
+            background-image: url("bd.jpg");
+            background-repeat: no-repeat;
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            min-height: 100vh;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            position: relative;
+            padding: 20px;
+        }
+
+        .admin-box {
+           background: linear-gradient(180deg, #bddee2, #85c7be);
+            width: 100%;
+            max-width: 400px;
+            padding: 35px;
+            border-radius: 22px;
+            text-align: center;
+            font-family: "Comic Sans MS", sans-serif;
+
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.25);
+            border: 1px solid rgba(255, 255, 255, 0.7);
+        }
+
+        .logo-title {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .logo-title img {
+             width: 70px;
+                height: 70px;
+                object-fit: contain;
+                mix-blend-mode: multiply;
+                filter: contrast(250%);
+        }
+
+        h2 {
+             color: #063b5a;
+                font-size: 27px;
+                margin: 0;
+                font-family: "Comic Sans MS", sans-serif;
+                font-style: italic;
+        }
+
+        h2 span {
+            color: rgb(245, 190, 30);
+            font-style: italic;
+            font-family: "Comic Sans MS", sans-serif;
+        }
+
+        h3 {
+           margin-top: 10px;
+                margin-bottom: 25px;
+                color: #0a5a72;
+        }
+
+        .input-group {
+            text-align: left;
+            margin-bottom: 18px;
+        }
+
+        label {
+            display: block;
+            font-size: 13px;
+            font-weight: bold;
+            margin-bottom: 8px;
+            color: #334155;
+        }
+
+        input {
+           width: 100%;
+            padding: 14px;
+            border: 1px solid #cbd5e1;
+            border-radius: 10px;
+            font-size: 14px;
+            outline: none;
+            background-color: #f8fafc;
+            transition: 0.3s;
+        }
+        .input  input:focus {
+            border-color: #2196f3;
+            background-color: white;
+            box-shadow: 0 0 0 3px rgba(33, 150, 243, 0.12);
+        }
+
+        .forgot {
+            display: block;
+            text-align: right;
+            margin: -5px 0 22px;
+            font-size: 13px;
+        }
+
+        .forgot a {
+            color: #1976d2;
+            text-decoration: none;
+        }
+
+        .forgot a:hover {
+            text-decoration: underline;
+        }
+
+        .admin-btn {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #2196f3, #15489b);
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .back {
+            margin-top: 22px;
+            font-size: 13px;
+        }
+
+        .back a {
+            color: #1976d2;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .footer {
+            color: #0c0c0c;
+            font-size: 11px;
+            margin-top: 25px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="admin-box">
+
+    <div class="logo-title">
+        <img src="logo.jpg" alt="Travel Buddy Logo">
+        <h2>TRAVEL<span>BUDDY</span></h2>
+    </div>
+
+    <h3>Administrator Login</h3>
+
+    <form action="admin.html" method="get">
+
+        <div class="input-group">
+            <label for="admin-username">Admin Username</label>
+            <input type="text" id="admin-username"
+                name="username"
+                placeholder="Enter admin username" required>
+        </div>
+
+        <div class="input-group">
+            <label for="admin-password">Admin Password</label>
+            <input type="password" id="admin-password"
+                name="password"
+                placeholder="Enter admin password" required>
+        </div>
+            <div class="forgot">
+                <a href="forgotpassword.html">Forgot Password?</a>
+            </div>
+
+        <button type="submit" class="admin-btn">
+            ADMIN LOGIN
+        </button>
+
+    </form>
+
+    <p class="back">
+        <a href="login.html">← Back to User Login</a>
+    </p>
+
+    <p class="footer">
+        © 2026 Travel Buddy | Administrator Portal
+    </p>
+
+</div>
+
+</body>
+</html>

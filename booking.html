@@ -1,0 +1,1044 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Travel Buddy - Booking</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(180deg, #03c6e9, #66d6c7);
+            color: #12345a;
+            min-height: 100vh;
+        }
+
+        /* HEADER */
+        header {
+            background: linear-gradient(180deg, #03c6e9, #66d6c7);
+           padding: 10px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            box-shadow: 0 3px 10px #00000015;
+            font-size: 20px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo img {
+            width: 70px;
+            height: 70px;
+            object-fit: contain;
+            mix-blend-mode: multiply;
+            filter: contrast(250%);
+        }
+
+        .logo h1 {
+            font-family: "Comic Sans MS", sans-serif;
+            color: #063b5a;
+            font-size: 30px;
+            font-style: italic;
+        }
+
+        .logo h1 span {
+            color: #dcf094;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #0d47a1;
+            font-weight: bold;
+            font-size: 16px;
+        }
+
+        nav a:hover,
+        nav a.active {
+            color: #ffffff;
+        }
+
+        /* MAIN */
+        main {
+            max-width: 1100px;
+            margin: 25px auto 35px;
+            padding: 0 18px;
+        }
+
+        .heading {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .heading h2 {
+            font-size: 30px;
+            color: #0d47a1;
+            margin-bottom: 10px;
+        }
+
+        .heading p {
+            line-height: 1.6;
+        }
+
+        /* BOOKING LAYOUT */
+        .booking-layout {
+            display: grid;
+            grid-template-columns: 1fr 1.15fr;
+            gap: 22px;
+            align-items: start;
+        }
+
+        .summary,
+        .booking-form {
+            background: #ffffff;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 5px 18px #0002;
+            min-width: 0;
+        }
+
+        .summary h3,
+        .booking-form h3 {
+            color: #1565c0;
+            margin-bottom: 18px;
+            font-size: 22px;
+        }
+
+        .summary img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            background: #d7eaf5;
+        }
+
+        .summary p {
+            line-height: 1.6;
+            margin: 9px 0;
+        }
+
+        .price {
+            font-size: 25px;
+            font-weight: bold;
+            color: #0d47a1;
+            margin: 16px 0;
+        }
+
+        /* FORM */
+        .field {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            font-size: 14px;
+            margin-bottom: 7px;
+        }
+
+        input,
+        select,
+        textarea {
+            width: 100%;
+            padding: 11px;
+            border: 1px solid #b7cddd;
+            border-radius: 7px;
+            font: inherit;
+            background: #ffffff;
+            color: #12345a;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            outline: 2px solid #69e2f1;
+            border-color: #1976d2;
+        }
+
+        textarea {
+            resize: vertical;
+        }
+
+        .two-col {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 13px;
+        }
+
+        /* TOTAL */
+        .total {
+            background: #e0f7fa;
+            padding: 15px;
+            border-radius: 9px;
+            margin: 18px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            font-weight: bold;
+        }
+
+        .total strong {
+            font-size: 22px;
+            color: #0d47a1;
+        }
+
+        /* BUTTONS */
+        .submit-btn,
+        .refresh-btn {
+            width: 100%;
+            border: none;
+            color: #ffffff;
+            padding: 14px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .submit-btn {
+            background: #1976d2;
+        }
+
+        .submit-btn:hover {
+            background: #0d47a1;
+        }
+
+        .refresh-btn {
+            width: auto;
+            background: #0d9488;
+            margin-bottom: 18px;
+        }
+
+        .refresh-btn:hover {
+            background: #087f75;
+        }
+
+        /* CONFIRMATION */
+        .confirmation {
+            display: none;
+            background: #e8f5e9;
+            color: #205b2c;
+            padding: 18px;
+            border-radius: 10px;
+            margin-top: 18px;
+            line-height: 1.7;
+            overflow-wrap: anywhere;
+        }
+
+        .confirmation h3 {
+            color: #205b2c;
+            margin-bottom: 8px;
+        }
+
+        /* SEPARATE REQUESTS TABLE */
+        .requests-table-section {
+            max-width: 1500px;
+            margin: 35px auto;
+            padding: 25px;
+            background: linear-gradient(180deg, #4cd5e7, #a7c5c1);
+            border-radius: 15px;
+            box-shadow: 0 5px 18px #0002;
+        }
+
+        .requests-table-section h2 {
+            color: #0d47a1;
+            margin-bottom: 10px;
+            font-size: 26px;
+        }
+
+        .description {
+            color: #536777;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+            border-radius: 8px;
+        }
+
+        .requests-table {
+            width: 100%;
+            min-width: 1100px;
+            border-collapse: collapse;
+        }
+
+        .requests-table th,
+        .requests-table td {
+            padding: 13px;
+            border: 1px solid #d5e5ed;
+            text-align: left;
+            vertical-align: top;
+            font-size: 14px;
+            overflow-wrap: anywhere;
+        }
+
+        .requests-table th {
+            background: #1976d2;
+            color: #ffffff;
+            white-space: nowrap;
+        }
+
+        .requests-table tbody tr:nth-child(even) {
+            background: #f0fbff;
+        }
+
+        .requests-table tbody tr:hover {
+            background: #e0f7fa;
+        }
+
+        .status-pending {
+            display: inline-block;
+            background: #fff3cd;
+            color: #856404;
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-size: 12px;
+            font-weight: bold;
+            white-space: nowrap;
+        }
+
+        .table-empty {
+            text-align: center !important;
+            padding: 25px !important;
+            color: #536777;
+        }
+
+        .note {
+            text-align: center;
+            font-size: 12px;
+            color: #536777;
+            margin: 22px 0;
+            line-height: 1.5;
+        }
+
+        /* FOOTER */
+        footer {
+            background: #0d47a1;
+            color: #ffffff;
+            text-align: center;
+            padding: 18px;
+            margin-top: 30px;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 700px) {
+            header {
+                justify-content: center;
+            }
+
+            .logo h1 {
+                font-size: 25px;
+            }
+
+            nav {
+                justify-content: center;
+                gap: 20px;
+            }
+
+            .booking-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .heading h2 {
+                font-size: 26px;
+            }
+
+            .two-col {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+
+            .summary,
+            .booking-form,
+            .requests-table-section {
+                padding: 18px;
+            }
+
+            .total {
+                flex-wrap: wrap;
+            }
+
+            .requests-table-section {
+                margin: 20px 12px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <div class="logo">
+            <img src="logo.jpg" alt="Travel Buddy Logo">
+            <h1>TRAVEL <span>BUDDY</span></h1>
+        </div>
+
+        <nav aria-label="Main navigation">
+            <a href="index.html">HOME</a>
+            <a href="booking.html" class="active" aria-current="page">
+                BOOK NOW
+            </a>
+        </nav>
+    </header>
+
+    <!-- BOOKING FORM CONTENT -->
+    <main>
+        <div class="heading">
+            <h2>🧳 Book Your Trip</h2>
+            <p>
+                Fill out the form below to plan your next adventure
+                with Travel Buddy.
+            </p>
+        </div>
+
+        <div class="booking-layout">
+
+            <!-- PACKAGE SUMMARY -->
+            <aside class="summary">
+                <h3>📍 Your Selected Package</h3>
+
+                <img
+                    id="destination-image"
+                    src="Kawasan.jpg"
+                    alt="Cebu travel destination"
+                >
+
+                <p>
+                    <b>Destination:</b>
+                    <span id="destination-name">Cebu</span>
+                </p>
+
+                <p>
+                    <b>Package:</b>
+                    <span id="package-name">Cebu Adventure</span>
+                </p>
+
+                <p>
+                    <b>Package includes:</b>
+                    Travel itinerary and suggested activities.
+                </p>
+
+                <div class="price">
+                    ₱<span id="price-per-person">2,499</span>
+                    <small style="font-size:13px;font-weight:normal">
+                        / person
+                    </small>
+                </div>
+
+                <p style="font-size:13px;color:#536777">
+                    Sample price only. Actual costs and availability
+                    must be confirmed.
+                </p>
+            </aside>
+
+            <!-- CUSTOMER BOOKING FORM -->
+            <section class="booking-form">
+                <h3>📝 Booking Details</h3>
+
+                <form id="booking-form">
+
+                    <div class="field">
+                        <label for="full-name">Full Name *</label>
+                        <input
+                            type="text"
+                            id="full-name"
+                            name="fullName"
+                            placeholder="Enter your full name"
+                            autocomplete="name"
+                            required
+                        >
+                    </div>
+
+                    <div class="two-col">
+                        <div class="field">
+                            <label for="email">Email Address *</label>
+                            <input
+                                type="email"
+                                id="email"
+                                name="email"
+                                placeholder="you@example.com"
+                                autocomplete="email"
+                                required
+                            >
+                        </div>
+
+                        <div class="field">
+                            <label for="phone">Phone Number *</label>
+                            <input
+                                type="tel"
+                                id="phone"
+                                name="phone"
+                                placeholder="09XXXXXXXXX"
+                                pattern="[0-9+\-\s()]{7,20}"
+                                autocomplete="tel"
+                                required
+                            >
+                        </div>
+                    </div>
+
+                    <div class="two-col">
+                        <div class="field">
+                            <label for="travel-date">Travel Date *</label>
+                            <input
+                                type="date"
+                                id="travel-date"
+                                name="travelDate"
+                                required
+                            >
+                        </div>
+
+                        <div class="field">
+                            <label for="travelers">
+                                Number of Travelers *
+                            </label>
+                            <select
+                                id="travelers"
+                                name="travelers"
+                                required
+                            >
+                                <option value="1">1 person</option>
+                                <option value="2" selected>2 people</option>
+                                <option value="3">3 people</option>
+                                <option value="4">4 people</option>
+                                <option value="5">5 people</option>
+                                <option value="6">6 people</option>
+                                <option value="7">7 people</option>
+                                <option value="8">8 people</option>
+                                <option value="9">9 people</option>
+                                <option value="10">10 people</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="field">
+                        <label for="package-select">
+                            Choose a Package *
+                        </label>
+
+                        <select
+                            id="package-select"
+                            name="package"
+                            required
+                        >
+                            <option value="Cebu Adventure">
+                                Cebu Adventure — ₱2,499/person
+                            </option>
+                            <option value="Bohol Getaway">
+                                Bohol Getaway — ₱3,499/person
+                            </option>
+                            <option value="Palawan Escape">
+                                Palawan Escape — ₱5,999/person
+                            </option>
+                        </select>
+                    </div>
+
+                    <div class="field">
+                        <label for="requests">
+                            Special Requests (Optional)
+                        </label>
+                        <textarea
+                            id="requests"
+                            name="requests"
+                            rows="3"
+                            placeholder="Any requests or questions?"
+                        ></textarea>
+                    </div>
+
+                    <!-- AUTOMATIC TOTAL -->
+                    <div class="total">
+                        <span>Estimated Total</span>
+                        <strong id="total-price">₱4,998</strong>
+                    </div>
+
+                    <button class="submit-btn" type="submit">
+                        Submit Booking Request
+                    </button>
+
+                    <!-- BOOKING CONFIRMATION -->
+                    <div
+                        class="confirmation"
+                        id="confirmation"
+                        role="status"
+                        aria-live="polite"
+                    >
+                        <h3>✅ Booking Request Saved!</h3>
+                        <p id="confirmation-text"></p>
+                    </div>
+
+                </form>
+            </section>
+        </div>
+    </main>
+
+    <!-- SEPARATE SUBMITTED REQUESTS TABLE -->
+    <section
+        class="requests-table-section"
+        id="booking-requests"
+    >
+        <h2>📋 Submitted Booking Requests</h2>
+
+        <p class="description">
+            All submitted booking requests are listed below.
+            Refresh the table to reload saved bookings.
+        </p>
+
+        <button
+            type="button"
+            class="refresh-btn"
+            id="refresh-requests"
+        >
+            🔄 Refresh Requests
+        </button>
+
+        <p
+            class="description"
+            id="table-request-count"
+            aria-live="polite"
+        >
+            Loading booking requests...
+        </p>
+
+        <div class="table-wrapper">
+            <table class="requests-table">
+                <thead>
+                    <tr>
+                        <th>Booking ID</th>
+                        <th>Customer Name</th>
+                        <th>Email</th>
+                        <th>Phone</th>
+                        <th>Destination</th>
+                        <th>Package</th>
+                        <th>Travel Date</th>
+                        <th>Travelers</th>
+                        <th>Total Price</th>
+                        <th>Special Requests</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody id="booking-table-body">
+                    <tr>
+                        <td colspan="11" class="table-empty">
+                            Loading requests...
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        © 2026 Travel Buddy | Your Journey, Our Priority 🌍
+    </footer>
+
+    <script>
+        // AVAILABLE PACKAGES
+        const packages = {
+            "Cebu Adventure": {
+                destination: "Cebu",
+                price: 2499,
+                image: "Kawasan.jpg"
+            },
+
+            "Bohol Getaway": {
+                destination: "Bohol",
+                price: 3499,
+                image: "Bohol.jpg"
+            },
+
+            "Palawan Escape": {
+                destination: "Palawan",
+                price: 5999,
+                image: "Palawan.jpg"
+            }
+        };
+
+        // STORAGE KEY
+        const STORAGE_KEY = "travelBuddyBookings";
+
+        // GET FORM ELEMENTS
+        const params = new URLSearchParams(window.location.search);
+
+        const packageSelect =
+            document.getElementById("package-select");
+
+        const travelerSelect =
+            document.getElementById("travelers");
+
+        const dateInput =
+            document.getElementById("travel-date");
+
+        const form =
+            document.getElementById("booking-form");
+
+        const confirmation =
+            document.getElementById("confirmation");
+
+        const bookingTableBody =
+            document.getElementById("booking-table-body");
+
+        const tableRequestCount =
+            document.getElementById("table-request-count");
+
+        const refreshRequestsBtn =
+            document.getElementById("refresh-requests");
+
+        // FORMAT PHILIPPINE PESOS
+        function formatCurrency(amount) {
+            return Number(amount).toLocaleString("en-PH", {
+                style: "currency",
+                currency: "PHP",
+                maximumFractionDigits: 0
+            });
+        }
+
+        // GET LOCAL DATE
+        function getLocalDate() {
+            const now = new Date();
+
+            return new Date(
+                now.getTime() -
+                now.getTimezoneOffset() * 60000
+            ).toISOString().split("T")[0];
+        }
+
+        // READ BOOKINGS FROM LOCAL STORAGE
+        function getBookings() {
+            try {
+                const saved = localStorage.getItem(STORAGE_KEY);
+
+                if (!saved) return [];
+
+                const bookings = JSON.parse(saved);
+
+                return Array.isArray(bookings) ? bookings : [];
+            } catch (error) {
+                console.error("Unable to read bookings:", error);
+                return null;
+            }
+        }
+
+        // UPDATE PACKAGE SUMMARY AND IMAGE
+        function updatePackage() {
+            const item = packages[packageSelect.value];
+
+            if (!item) return;
+
+            document.getElementById("destination-name").textContent =
+                item.destination;
+
+            document.getElementById("package-name").textContent =
+                packageSelect.value;
+
+            document.getElementById("price-per-person").textContent =
+                item.price.toLocaleString("en-PH");
+
+            const image =
+                document.getElementById("destination-image");
+
+            image.src = item.image;
+            image.alt = item.destination + " travel destination";
+
+            updateTotal();
+        }
+
+        // CALCULATE TOTAL PRICE
+        function updateTotal() {
+            const item = packages[packageSelect.value];
+
+            if (!item) return;
+
+            const travelers = Number(travelerSelect.value);
+            const total = item.price * travelers;
+
+            document.getElementById("total-price").textContent =
+                formatCurrency(total);
+        }
+
+        // SELECT PACKAGE FROM URL PARAMETERS
+        function choosePackageFromUrl() {
+            const urlPackage = params.get("package");
+
+            const destination =
+                (params.get("destination") || "").toLowerCase();
+
+            let selected = "";
+
+            if (urlPackage && packages[urlPackage]) {
+                selected = urlPackage;
+            }
+
+            if (!selected && destination) {
+                selected = Object.keys(packages).find(function(name) {
+                    return packages[name].destination.toLowerCase()
+                        === destination;
+                }) || "";
+            }
+
+            if (!selected && destination.includes("cebu")) {
+                selected = "Cebu Adventure";
+            }
+
+            if (!selected && destination.includes("kawasan")) {
+                selected = "Cebu Adventure";
+            }
+
+            if (!selected && destination.includes("bohol")) {
+                selected = "Bohol Getaway";
+            }
+
+            if (!selected && destination.includes("palawan")) {
+                selected = "Palawan Escape";
+            }
+
+            if (selected) {
+                packageSelect.value = selected;
+            }
+
+            updatePackage();
+        }
+
+        // CREATE TABLE CELL SAFELY
+        function addTableCell(row, value) {
+            const cell = document.createElement("td");
+
+            cell.textContent = String(value);
+            row.appendChild(cell);
+
+            return cell;
+        }
+
+        // LOAD REQUESTS INTO THE SEPARATE TABLE
+        function loadBookingTable() {
+            bookingTableBody.replaceChildren();
+
+            const bookings = getBookings();
+
+            if (bookings === null) {
+                tableRequestCount.textContent =
+                    "Unable to load booking requests.";
+
+                const row = document.createElement("tr");
+                const cell = document.createElement("td");
+
+                cell.colSpan = 11;
+                cell.className = "table-empty";
+                cell.textContent =
+                    "Error reading browser storage. Please check your browser settings.";
+
+                row.appendChild(cell);
+                bookingTableBody.appendChild(row);
+                return;
+            }
+
+            tableRequestCount.textContent =
+                "Total booking requests: " + bookings.length;
+
+            if (bookings.length === 0) {
+                const row = document.createElement("tr");
+                const cell = document.createElement("td");
+
+                cell.colSpan = 11;
+                cell.className = "table-empty";
+                cell.textContent =
+                    "No booking requests yet. Submit a booking using the form above.";
+
+                row.appendChild(cell);
+                bookingTableBody.appendChild(row);
+                return;
+            }
+
+            // NEWEST REQUESTS FIRST
+            bookings.slice().reverse().forEach(function(booking) {
+                const row = document.createElement("tr");
+
+                addTableCell(row, booking.id || "N/A");
+
+                addTableCell(
+                    row,
+                    booking.customerName || booking.fullName || "N/A"
+                );
+
+                addTableCell(row, booking.email || "N/A");
+                addTableCell(row, booking.phone || "N/A");
+                addTableCell(row, booking.destination || "N/A");
+                addTableCell(row, booking.packageName || "N/A");
+                addTableCell(row, booking.travelDate || "N/A");
+                addTableCell(row, booking.travelers ?? "N/A");
+
+                addTableCell(
+                    row,
+                    formatCurrency(Number(booking.totalPrice) || 0)
+                );
+
+                addTableCell(row, booking.requests || "None");
+
+                const statusCell = document.createElement("td");
+                const statusBadge = document.createElement("span");
+
+                statusBadge.className = "status-pending";
+                statusBadge.textContent = booking.status || "Pending";
+
+                statusCell.appendChild(statusBadge);
+                row.appendChild(statusCell);
+
+                bookingTableBody.appendChild(row);
+            });
+        }
+
+        // REFRESH TABLE BUTTON
+        refreshRequestsBtn.addEventListener(
+            "click",
+            loadBookingTable
+        );
+
+        // UPDATE PACKAGE WHEN CHANGED
+        packageSelect.addEventListener("change", function() {
+            confirmation.style.display = "none";
+            updatePackage();
+        });
+
+        // UPDATE TOTAL WHEN TRAVELER COUNT CHANGES
+        travelerSelect.addEventListener("change", function() {
+            confirmation.style.display = "none";
+            updateTotal();
+        });
+
+        // SET MINIMUM TRAVEL DATE
+        dateInput.min = getLocalDate();
+
+        // SUBMIT BOOKING FORM
+        form.addEventListener("submit", function(event) {
+            event.preventDefault();
+
+            if (!form.reportValidity()) return;
+
+            const item = packages[packageSelect.value];
+
+            if (!item) {
+                alert("Please select a valid travel package.");
+                return;
+            }
+
+            const name =
+                document.getElementById("full-name").value.trim();
+
+            const email =
+                document.getElementById("email").value.trim();
+
+            const phone =
+                document.getElementById("phone").value.trim();
+
+            const travelDate = dateInput.value;
+
+            const travelers = Number(travelerSelect.value);
+
+            const requests =
+                document.getElementById("requests").value.trim();
+
+            // VALIDATE DATE
+            if (travelDate < getLocalDate()) {
+                alert("Please select today or a future travel date.");
+                return;
+            }
+
+            const total = item.price * travelers;
+
+            // READ EXISTING BOOKINGS
+            const bookings = getBookings();
+
+            if (bookings === null) {
+                alert(
+                    "Unable to read saved bookings. Please check browser storage."
+                );
+                return;
+            }
+
+            // CREATE BOOKING RECORD
+            const booking = {
+                id: "TB-" + Date.now(),
+                customerName: name,
+                fullName: name,
+                email: email,
+                phone: phone,
+                destination: item.destination,
+                packageName: packageSelect.value,
+                packageId: packageSelect.value,
+                travelDate: travelDate,
+                travelers: travelers,
+                totalPrice: total,
+                requests: requests,
+                status: "Pending",
+                createdAt: new Date().toISOString()
+            };
+
+            // SAVE BOOKING
+            try {
+                bookings.push(booking);
+
+                localStorage.setItem(
+                    STORAGE_KEY,
+                    JSON.stringify(bookings)
+                );
+            } catch (error) {
+                alert(
+                    "Booking could not be saved. Check your browser storage settings."
+                );
+                return;
+            }
+
+            // DISPLAY CONFIRMATION
+            document.getElementById("confirmation-text").textContent =
+                "Thank you, " + name +
+                "! Your booking request for " +
+                item.destination + " (" +
+                packageSelect.value + "), on " +
+                travelDate + ", for " +
+                travelers + " traveler(s), has been saved. Estimated total: " +
+                formatCurrency(total) +
+                ". Your booking status is Pending.";
+
+            confirmation.style.display = "block";
+
+            // UPDATE SEPARATE REQUESTS TABLE IMMEDIATELY
+            loadBookingTable();
+
+            // SCROLL TO CONFIRMATION
+            confirmation.scrollIntoView({
+                behavior: "smooth",
+                block: "nearest"
+            });
+        });
+
+        // INITIALIZE PAGE
+        choosePackageFromUrl();
+        loadBookingTable();
+    </script>
+
+</body>
+</html>

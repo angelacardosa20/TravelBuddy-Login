@@ -1,0 +1,494 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Travel Buddy - Packages</title>
+
+    <style>
+        /* GENERAL SETTINGS */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(180deg, #03c6e9, #66d6c7);
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* HEADER */
+        header {
+            background: linear-gradient(180deg, #03c6e9, #66d6c7);
+            padding: 10px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            box-shadow: 0 3px 10px #00000015;
+        }
+
+        /* LOGO */
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-shrink: 0;
+        }
+
+        .logo img {
+            width: 70px;
+            height: 70px;
+            object-fit: contain;
+            mix-blend-mode: multiply;
+            filter: contrast(250%);
+        }
+
+        .logo h1 {
+            font-family: "Comic Sans MS", sans-serif;
+            color: #063b5a;
+            font-size: 30px;
+            font-style: italic;
+            line-height: 1.2;
+        }
+
+        .logo h1 span {
+            color: #dcf094;
+        }
+
+        /* NAVIGATION - RIGHT SIDE */
+        header nav {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 12px;
+            margin-left: auto;
+        }
+       nav a {
+            text-decoration: none;
+            color: #0d47a1;
+            margin-left: 25px;
+            font-weight: bold;
+            font-size: 16px;
+       }
+        nav a:hover,
+        nav a.active {
+            color: #ffffff;
+        }
+
+        /* HERO SECTION */
+        .hero {
+            text-align: center;
+            padding: 50px 20px 35px;
+            background: linear-gradient(180deg, #03c6e9, #66d6c7);
+        }
+
+        .hero h2 {
+            color: #0d47a1;
+            font-size: 34px;
+            margin-bottom: 15px;
+        }
+
+        .hero p {
+            max-width: 750px;
+            margin: 0 auto;
+            line-height: 1.8;
+            color: #455a64;
+            font-size: 16px;
+        }
+
+        /* PACKAGES GRID */
+        .packages {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 28px;
+            padding: 30px 6% 45px;
+            align-items: stretch;
+        }
+
+        /* PACKAGE CARD */
+        .package-card {
+           background: linear-gradient(180deg, #03c6e9, #66d6c7);
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0 5px 18px #00000018;
+            transition: transform 0.3s, box-shadow 0.3s;
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+        }
+
+        .package-card:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 10px 25px #00000025;
+        }
+
+        .package-card img {
+            width: 100%;
+            height: 225px;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.4s;
+        }
+
+        .package-card:hover img {
+            transform: scale(1.03);
+        }
+
+        .package-content {
+            padding: 22px;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+        }
+
+        .package-content h3 {
+            color: #1565c0;
+            font-size: 23px;
+            line-height: 1.4;
+            margin-bottom: 12px;
+        }
+
+        .package-content p {
+            line-height: 1.7;
+            margin-bottom: 12px;
+            color: #455a64;
+        }
+
+        /* PRICE */
+        .price {
+            color: #0d47a1;
+            font-size: 27px;
+            font-weight: bold;
+            margin: 10px 0 15px;
+        }
+
+        .price small {
+            font-size: 13px;
+            color: #555;
+            font-weight: normal;
+        }
+
+        /* PACKAGE INCLUSIONS */
+        .package-content ul {
+            list-style: none;
+            margin: 10px 0 22px;
+            flex: 1;
+        }
+
+        .package-content li {
+            margin-bottom: 11px;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        /* BOOKING BUTTON */
+        .book-btn {
+            display: block;
+            width: 100%;
+            background-color: #1976d2;
+            color: white;
+            text-align: center;
+            padding: 13px 12px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: background-color 0.3s, transform 0.3s;
+            margin-top: auto;
+        }
+
+        .book-btn:hover {
+            background-color: #0d47a1;
+            transform: scale(1.02);
+        }
+
+        .book-btn:focus-visible,
+        nav a:focus-visible {
+            outline: 3px solid #ff9800;
+            outline-offset: 3px;
+        }
+
+        /* IMPORTANT NOTE */
+        .note {
+            text-align: center;
+            padding: 0 20px 35px;
+            color: #455a64;
+            font-size: 13px;
+        }
+
+        /* FOOTER */
+        footer {
+            background-color: #0d47a1;
+            color: white;
+            text-align: center;
+            padding: 22px 15px;
+            margin-top: 15px;
+        }
+
+        footer p {
+            margin: 4px 0;
+        }
+
+        /* TABLET */
+        @media (max-width: 1000px) {
+            .packages {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                padding-left: 4%;
+                padding-right: 4%;
+                gap: 22px;
+            }
+
+            .logo h1 {
+                font-size: 26px;
+            }
+        }
+
+        /* MOBILE */
+        @media (max-width: 650px) {
+            header {
+                flex-direction: column;
+                justify-content: center;
+                padding: 15px 4%;
+                gap: 12px;
+            }
+
+            .logo {
+                justify-content: center;
+            }
+
+            .logo img {
+                width: 55px;
+                height: 55px;
+            }
+
+            .logo h1 {
+                font-size: 25px;
+            }
+
+            header nav {
+                justify-content: center;
+                margin-left: 0;
+                width: 100%;
+                gap: 8px;
+            }
+
+            nav a {
+                font-size: 13px;
+                padding: 9px 15px;
+            }
+
+            .hero {
+                padding: 35px 18px 25px;
+            }
+
+            .hero h2 {
+                font-size: 27px;
+            }
+
+            .hero p {
+                font-size: 14px;
+            }
+
+            .packages {
+                grid-template-columns: 1fr;
+                padding: 25px 5% 35px;
+                gap: 25px;
+            }
+
+            .package-card img {
+                height: 230px;
+            }
+
+            .package-content {
+                padding: 20px;
+            }
+
+            .package-content h3 {
+                font-size: 22px;
+            }
+
+            .price {
+                font-size: 25px;
+            }
+        }
+
+        /* SMALL MOBILE */
+        @media (max-width: 360px) {
+            .logo h1 {
+                font-size: 21px;
+            }
+
+            .logo img {
+                width: 48px;
+                height: 48px;
+            }
+
+            nav a {
+                font-size: 12px;
+                padding: 8px 11px;
+            }
+
+            .hero h2 {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <div class="logo">
+            <img src="logo.jpg" alt="Travel Buddy Logo">
+            <h1>TRAVEL <span>BUDDY</span></h1>
+        </div>
+
+        <nav aria-label="Main navigation">
+            <a href="index.html">HOME</a>
+            <a href="package.html" class="active" aria-current="page">PACKAGES</a>
+        </nav>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <h2>✈️ Our Travel Packages</h2>
+
+        <p>
+            Discover beautiful destinations in the Philippines!
+            Choose a package that fits your budget and start your
+            adventure with Travel Buddy. Explore amazing places,
+            experience new adventures, and create unforgettable memories.
+        </p>
+    </section>
+
+    <!-- TRAVEL PACKAGES -->
+    <main>
+        <section class="packages" aria-label="Available travel packages">
+
+            <!-- CEBU PACKAGE -->
+            <article class="package-card">
+                <img
+                    src="Kawasan.jpg"
+                    alt="Kawasan Falls in Cebu"
+                    loading="lazy">
+
+                <div class="package-content">
+                    <h3>🌴 Cebu Adventure</h3>
+
+                    <p>
+                        Explore the beauty of Cebu with refreshing waterfalls,
+                        beautiful beaches, and exciting adventures.
+                    </p>
+
+                    <div class="price">
+                        ₱2,499 <small>/ person</small>
+                    </div>
+
+                    <ul>
+                        <li>✅ 2 Days, 1 Night itinerary</li>
+                        <li>✅ Suggested hotel accommodation</li>
+                        <li>✅ Kawasan Falls sightseeing</li>
+                        <li>✅ Local destination guide</li>
+                        <li>✅ Travel itinerary</li>
+                    </ul>
+
+                    <a
+                        class="book-btn"
+                        href="booking.html?destination=Cebu&amp;package=Cebu%20Adventure&amp;price=2499">
+                        Book Cebu Package
+                    </a>
+                </div>
+            </article>
+
+            <!-- BOHOL PACKAGE -->
+            <article class="package-card">
+                <img
+                    src="bohol.jpg"
+                    alt="Scenic landscape in Bohol"
+                    loading="lazy">
+
+                <div class="package-content">
+                    <h3>🏝️ Bohol Getaway</h3>
+
+                    <p>
+                        Visit Bohol's famous attractions, relax on sandy beaches,
+                        and enjoy a memorable island getaway.
+                    </p>
+
+                    <div class="price">
+                        ₱3,499 <small>/ person</small>
+                    </div>
+
+                    <ul>
+                        <li>✅ 3 Days, 2 Nights itinerary</li>
+                        <li>✅ Suggested hotel accommodation</li>
+                        <li>✅ Chocolate Hills sightseeing</li>
+                        <li>✅ Panglao Island visit</li>
+                        <li>✅ Travel itinerary</li>
+                    </ul>
+
+                    <a
+                        class="book-btn"
+                        href="booking.html?destination=Bohol&amp;package=Bohol%20Getaway&amp;price=3499">
+                        Book Bohol Package
+                    </a>
+                </div>
+            </article>
+
+            <!-- PALAWAN PACKAGE -->
+            <article class="package-card">
+                <img
+                    src="palawan.jpg"
+                    alt="Tropical beach and clear water in Palawan"
+                    loading="lazy">
+
+                <div class="package-content">
+                    <h3>🌊 Palawan Escape</h3>
+
+                    <p>
+                        Discover beautiful beaches, crystal-clear lagoons,
+                        and breathtaking island scenery in Palawan.
+                    </p>
+
+                    <div class="price">
+                        ₱5,999 <small>/ person</small>
+                    </div>
+
+                    <ul>
+                        <li>✅ 3 Days, 2 Nights itinerary</li>
+                        <li>✅ Suggested hotel accommodation</li>
+                        <li>✅ El Nido or Coron sightseeing plan</li>
+                        <li>✅ Island tour suggestions</li>
+                        <li>✅ Travel itinerary</li>
+                    </ul>
+
+                    <a
+                        class="book-btn"
+                        href="booking.html?destination=Palawan&amp;package=Palawan%20Escape&amp;price=5999">
+                        Book Palawan Package
+                    </a>
+                </div>
+            </article>
+
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>© 2026 Travel Buddy | Your Journey, Our Priority 🌍</p>
+        <p>Explore more. Travel more. Make memories.</p>
+    </footer>
+
+</body>
+</html>
